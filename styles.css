@@ -9,12 +9,16 @@
   --text-muted: #c6c6d6;
   --glass-bg: rgba(26, 26, 46, 0.62);
   --glass-border: rgba(232, 168, 56, 0.25);
-  --sidebar-w: 88px;
+  --sidebar-w: 300px;
   --panel-gap: 150px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --img-head: url('headshot.jpg');
   --img-home: url('phoenix-homepage.jpg');
   --img-funnel: url('phoenix-funnel-offer.jpg');
+  --img-bg: url('brisbane-skyline.jpg');
+  --tile-website: url('website-1.jpg');
+  --tile-guide: url('guide-1.jpg');
+  --tile-funnel: url('funnel-1.jpg');
 }
 
 * { box-sizing: border-box; }
@@ -61,25 +65,27 @@ a { color: var(--gold-soft); text-decoration: none; }
   top: 52px;
   bottom: 52px;
   width: var(--sidebar-w);
-  background: rgba(10, 12, 26, 0.5);
-  backdrop-filter: blur(20px) saturate(125%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(16, 18, 36, 0.5);
+  backdrop-filter: blur(10px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-left: none;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 22px 0;
+  align-items: stretch;
+  padding: 40px 0 32px 44px;
+  overflow-y: auto;
   z-index: 100;
 }
 
 .sidebar .brand {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
   border-radius: 50%;
   border: 2px solid var(--gold);
   overflow: hidden;
-  margin-bottom: 40px;
+  margin: 0 0 44px 54px;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.06);
 }
 
 .brand {
@@ -94,20 +100,24 @@ a { color: var(--gold-soft); text-decoration: none; }
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  justify-content: space-evenly;
+  gap: 14px;
   flex: 1;
+  max-height: 600px;
   position: relative;
 }
 
-/* The gold square slides between items instead of snapping */
+/* The gold box slides between items instead of snapping */
 .nav-indicator {
   position: absolute;
   left: 0;
   top: 0;
-  width: 44px;
-  height: 44px;
+  width: 172px;
+  height: 56px;
   background: var(--gold);
   border-radius: 2px;
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
   transition: transform 0.45s var(--ease);
   pointer-events: none;
   z-index: 0;
@@ -117,9 +127,14 @@ a { color: var(--gold-soft); text-decoration: none; }
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
+  justify-content: flex-start;
+  gap: 16px;
+  width: 172px;
+  height: 56px;
+  padding: 0 22px;
+  font-family: 'Lato', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.3px;
   border-radius: 2px;
   color: var(--text-muted);
   background: none;
@@ -138,12 +153,12 @@ a { color: var(--gold-soft); text-decoration: none; }
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+  flex: 0 0 20px;
 }
 
 .nav-link:hover {
-  color: var(--gold);
+  color: var(--gold-soft);
   border-color: rgba(232, 168, 56, 0.75);
-  transform: scale(1.06);
 }
 
 .nav-link.active,
@@ -153,23 +168,16 @@ a { color: var(--gold-soft); text-decoration: none; }
   transform: none;
 }
 
+.nav-link { color: var(--text-main); }
+
+/* Label sits beside the icon */
 .nav-link::after {
   content: attr(data-label);
-  position: absolute;
-  left: 58px;
   white-space: nowrap;
-  background: rgba(12, 14, 28, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--text-main);
-  padding: 5px 11px;
-  border-radius: 2px;
-  font-size: 12px;
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.15s ease-out;
 }
 
-.nav-link:hover::after { opacity: 1; }
+.nav-link.active { font-weight: 700; }
 
 /* ---------- Mobile bar ---------- */
 .mobile-bar {
@@ -219,7 +227,7 @@ a { color: var(--gold-soft); text-decoration: none; }
 /* ---------- Deck ---------- */
 .deck {
   position: fixed;
-  left: var(--sidebar-w);
+  left: 0;
   top: 0;
   right: 0;
   bottom: 0;
@@ -239,16 +247,17 @@ a { color: var(--gold-soft); text-decoration: none; }
   height: 100%;
   position: relative;
   isolation: isolate;
+  overflow: hidden; /* keep each photo's blur bleed inside its own panel */
 }
 
-/* Background photo layer, blurred and dimmed so the glass has something to sit on */
+/* Background photo layer: the Brisbane skyline on every panel, lightly softened and dimmed so text stays readable */
 .panel::before {
   content: '';
   position: absolute;
   inset: -40px;
   background-size: cover;
   background-position: center;
-  filter: blur(9px) brightness(0.58) saturate(118%);
+  filter: blur(1px) brightness(0.8) saturate(110%);
   z-index: -2;
 }
 
@@ -259,36 +268,41 @@ a { color: var(--gold-soft); text-decoration: none; }
   z-index: -1;
 }
 
-#home::before    { background-image: var(--img-head); background-position: center 18%; }
-#about::before   { background-image: var(--img-home); }
-#skills::before  { background-image: var(--img-funnel); }
-#disc::before    { background-image: var(--img-head); background-position: center 70%; }
-#work::before    { background-image: var(--img-home); background-position: 20% 60%; }
-#contact::before { background-image: var(--img-funnel); background-position: 80% 30%; }
+/* Same photo on every panel; the position shifts a little per panel so the skyline pans as you move between sections */
+.panel::before { background-image: var(--img-bg); }
+#home::before    { background-position: 50% 45%; }
+#about::before   { background-position: 30% 45%; }
+#skills::before  { background-position: 45% 45%; }
+#disc::before    { background-position: 60% 45%; }
+#work::before    { background-position: 75% 45%; }
+#contact::before { background-position: 90% 45%; }
 
-#home::after    { background: radial-gradient(ellipse at 18% 12%, rgba(232,168,56,0.18), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.38), rgba(8,9,20,0.66)); }
-#about::after   { background: radial-gradient(ellipse at 82% 18%, rgba(232,168,56,0.14), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.46), rgba(8,9,20,0.7)); }
-#skills::after  { background: radial-gradient(ellipse at 12% 82%, rgba(232,168,56,0.15), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.46), rgba(8,9,20,0.7)); }
-#disc::after    { background: radial-gradient(ellipse at 78% 78%, rgba(232,168,56,0.14), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.44), rgba(8,9,20,0.7)); }
-#work::after    { background: radial-gradient(ellipse at 28% 14%, rgba(232,168,56,0.13), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.48), rgba(8,9,20,0.72)); }
-#contact::after { background: radial-gradient(ellipse at 72% 86%, rgba(232,168,56,0.16), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.44), rgba(8,9,20,0.7)); }
+#home::after    { background: radial-gradient(ellipse at 18% 12%, rgba(232,168,56,0.18), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.19), rgba(8,9,20,0.36)); }
+#about::after   { background: radial-gradient(ellipse at 82% 18%, rgba(232,168,56,0.14), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.23), rgba(8,9,20,0.39)); }
+#skills::after  { background: radial-gradient(ellipse at 12% 82%, rgba(232,168,56,0.15), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.23), rgba(8,9,20,0.39)); }
+#disc::after    { background: radial-gradient(ellipse at 78% 78%, rgba(232,168,56,0.14), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.22), rgba(8,9,20,0.39)); }
+#work::after    { background: radial-gradient(ellipse at 28% 14%, rgba(232,168,56,0.13), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.24), rgba(8,9,20,0.4)); }
+#contact::after { background: radial-gradient(ellipse at 72% 86%, rgba(232,168,56,0.16), transparent 58%), linear-gradient(115deg, rgba(8,9,20,0.22), rgba(8,9,20,0.39)); }
 
 /* ---------- Glass panel, runs to the right edge ---------- */
 .sheet {
   position: absolute;
-  left: var(--panel-gap);
+  left: calc(var(--sidebar-w) + var(--panel-gap));
   right: 0;
   top: 52px;
   bottom: 52px;
-  background: rgba(12, 14, 28, 0.46);
-  backdrop-filter: blur(22px) saturate(125%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(26, 26, 46, 0.34);
+  backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-right: none;
   border-radius: 0;
   padding: 60px 76px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
+.sheet { text-shadow: 0 1px 3px rgba(6, 8, 18, 0.55); --text-muted: #e2e2ec; }
+.sheet .btn, .sheet input, .sheet textarea { text-shadow: none; }
 
 .sheet::-webkit-scrollbar { width: 10px; }
 .sheet::-webkit-scrollbar-track { background: transparent; }
@@ -304,6 +318,15 @@ a { color: var(--gold-soft); text-decoration: none; }
   display: flex;
   flex-direction: column;
   justify-content: safe center;
+}
+
+/* Sections slide in as whole cards, text included, like the Moonlight template */
+
+/* Smaller laptops: tighten the gap so content keeps its room */
+@media (min-width: 861px) and (max-width: 1280px) {
+  :root { --sidebar-w: 260px; --panel-gap: 56px; }
+  .sidebar { padding-left: 34px; }
+  .sidebar .brand { margin-left: 50px; }
 }
 
 /* Never let a centered column squash its own children */
@@ -485,15 +508,107 @@ a { color: var(--gold-soft); text-decoration: none; }
 .work-card.open .work-more { grid-template-rows: 1fr; }
 
 .work-media {
-  flex: 0 0 320px;
+  flex: 0 0 340px;
+  aspect-ratio: 16 / 10;
+  position: relative;
+  padding: 0;
+  font: inherit;
+  align-self: flex-start;
   border-radius: 12px;
   overflow: hidden;
-  min-height: 230px;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  background-size: cover;
+  background-position: center;
 }
 
-.work-shot-home { background-image: var(--img-home); background-size: cover; background-position: top; }
-.work-shot-funnel { background-image: var(--img-funnel); background-size: cover; background-position: top; }
+.work-shot-home { background-image: var(--tile-website); }
+.work-shot-guide { background-image: var(--tile-guide); }
+.work-shot-funnel { background-image: var(--tile-funnel); }
+.work-shot-blog { background-image: url('blog-thumb.jpg'); }
+.work-shot-workflows { background-image: url('workflow-thumb.jpg'); }
+.work-shot-webinar { background-image: url('webinar-1.jpg'); background-position: center; }
+
+.has-gallery { cursor: zoom-in; }
+.gallery-hint {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 26px 12px 10px;
+  background: linear-gradient(to top, rgba(8, 9, 20, 0.85), transparent);
+  color: var(--gold-soft);
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: left;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+.has-gallery:hover .gallery-hint, .has-gallery:focus-visible .gallery-hint { opacity: 1; }
+.has-gallery:hover { border-color: rgba(232, 168, 56, 0.7); }
+
+/* Screenshot popup */
+body.lb-open { overflow: hidden; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  background: rgba(70, 72, 112, 0.42);
+  backdrop-filter: blur(8px) saturate(115%);
+  opacity: 0;
+  transition: opacity 0.6s var(--lb-ease);
+}
+.lightbox[hidden] { display: none; }
+.lightbox.is-on { opacity: 1; }
+:root { --lb-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.lightbox .lb-stage { transform: scale(0.94); transition: transform 0.7s var(--lb-ease); }
+.lightbox.is-on .lb-stage { transform: none; }
+.lb-stage { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: min(1200px, 100%); }
+.lb-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 120px);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.6s var(--lb-ease), transform 0.6s var(--lb-ease);
+}
+.lb-img.out-left { opacity: 0; transform: translateX(-40px); transition-duration: 0.3s; }
+.lb-img.out-right { opacity: 0; transform: translateX(40px); transition-duration: 0.3s; }
+.lb-img.in-right { opacity: 0; transform: translateX(40px); transition: none; }
+.lb-img.in-left { opacity: 0; transform: translateX(-40px); transition: none; }
+.lb-count { transition: opacity 0.3s; }
+.lb-count.fade { opacity: 0; }
+.lightbox figcaption { display: flex; gap: 16px; align-items: baseline; color: var(--text-main); font-family: 'Lato', sans-serif; font-size: 14px; }
+.lb-count { color: var(--gold-soft); font-weight: 700; font-variant-numeric: tabular-nums; }
+.lb-arrow, .lb-close {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(26, 26, 46, 0.7);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+.lb-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lb-arrow:hover, .lb-close:hover { background: var(--gold); color: var(--navy-deep); }
+.lb-arrow[disabled] { opacity: 0; pointer-events: none; }
+.lb-close { position: absolute; top: 20px; right: 20px; font-size: 26px; line-height: 1; }
+@media (max-width: 700px) {
+  .lightbox { padding: 64px 10px 24px; gap: 0; }
+  .lb-arrow { position: absolute; bottom: 22px; width: 44px; height: 44px; }
+  .lb-prev { left: calc(50% - 60px); }
+  .lb-next { right: calc(50% - 60px); }
+  .lb-stage { padding-bottom: 60px; }
+}
 
 .work-media-placeholder {
   background: linear-gradient(135deg, var(--navy-light), var(--navy));
@@ -572,7 +687,10 @@ a { color: var(--gold-soft); text-decoration: none; }
 /* Laptop screens: scale the hero down so it fits without scrolling */
 @media (min-width: 861px) and (max-height: 780px) {
   .sheet { padding: 44px 64px; top: 36px; bottom: 36px; }
-  .sidebar { top: 36px; bottom: 36px; }
+  .sidebar { top: 36px; bottom: 36px; padding-top: 28px; }
+  .sidebar .brand { width: 54px; height: 54px; flex-basis: 54px; margin-bottom: 28px; }
+  .nav-icons { gap: 12px; }
+  .nav-link, .nav-indicator { height: 50px; }
   .hero-photo { width: 172px; height: 206px; }
   .hero-layout { gap: 48px; }
   #home h1 { font-size: clamp(38px, 4.2vw, 58px); margin-bottom: 16px; }
@@ -596,13 +714,13 @@ a { color: var(--gold-soft); text-decoration: none; }
 
   .strip {
     display: block;
-    width: 100%;
+    width: 100% !important;
     transform: none !important;
     transition: none;
   }
 
   .panel {
-    width: 100%;
+    width: 100% !important;
     height: auto;
     min-height: auto;
   }
@@ -611,8 +729,8 @@ a { color: var(--gold-soft); text-decoration: none; }
      layer span the whole strip and cover the panels above it */
   .panel::before { position: absolute; inset: 0; }
   .panel::after { position: absolute; inset: 0; }
-  #about::before, #skills::before, #disc::before, #work::before, #contact::before { background-image: var(--img-head); }
-  #about::after, #skills::after, #disc::after, #work::after, #contact::after { background: linear-gradient(120deg, rgba(10,10,22,0.7), rgba(10,10,22,0.86)); }
+  .panel::before { background-image: var(--img-bg); background-attachment: scroll; }
+  #about::after, #skills::after, #disc::after, #work::after, #contact::after { background: linear-gradient(120deg, rgba(10,10,22,0.42), rgba(10,10,22,0.55)); }
 
   .sheet {
     position: static;
@@ -631,7 +749,7 @@ a { color: var(--gold-soft); text-decoration: none; }
   .hero-sheet { display: block; }
   .hero-photo { width: 158px; height: 190px; }
   .work-card, .work-card:nth-child(odd) { flex-direction: column; }
-  .work-media { flex: none; min-height: 150px; }
+  .work-media { flex: none; width: 100%; max-width: 480px; }
 
   /* Mobile menu panel, opens under the top bar */
   body.nav-open .sidebar {
@@ -649,12 +767,15 @@ a { color: var(--gold-soft); text-decoration: none; }
   }
 
   body.nav-open .sidebar .brand { display: none; }
+  body.nav-open .sidebar { padding: 8px 0 14px; background: rgba(12, 14, 28, 0.95); }
+  body.nav-open .nav-icons { flex: none; max-height: none; width: 100%; align-self: stretch; }
+  body.nav-open .nav-icons li { width: 100%; }
   .nav-indicator { display: none; }
   body.nav-open .nav-link.active { background: var(--gold); color: var(--navy-deep); }
   body.nav-open .nav-icons { flex-direction: column; gap: 2px; }
 
   body.nav-open .nav-link {
-    width: auto;
+    width: 100%;
     height: 48px;
     justify-content: flex-start;
     gap: 16px;
@@ -677,6 +798,6 @@ a { color: var(--gold-soft); text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .strip { transition: none; }
+  .sheet > *, .nav-indicator { transition: none !important; }
   .btn, .nav-link, .nav-link::after { transition: none; }
 }

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lato:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -25,9 +25,6 @@
     </button></li>
     <li><button type="button" class="nav-link" data-target="skills" data-label="Skills" aria-label="Skills">
       <svg viewBox="0 0 24 24"><path d="m12 2 2.9 6.3L22 9.3l-5 4.9 1.2 7-6.2-3.3L5.8 21.2 7 14.2l-5-4.9 7.1-1z"/></svg>
-    </button></li>
-    <li><button type="button" class="nav-link" data-target="disc" data-label="DISC" aria-label="DISC">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
     </button></li>
     <li><button type="button" class="nav-link" data-target="work" data-label="My Work" aria-label="My Work">
       <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
@@ -161,43 +158,6 @@
       </div>
     </section>
 
-    <!-- DISC -->
-    <section class="panel" id="disc" aria-label="DISC Personality">
-      <div class="sheet sheet-centered">
-        <h2 class="section-title">DISC Personality</h2>
-        <div class="disc-grid">
-          <div class="disc-item">
-            <span class="disc-dot disc-d"></span>
-            <div>
-              <h4>Dominance, 46%</h4>
-              <p>I take ownership of tasks and drive them to completion without waiting to be told twice.</p>
-            </div>
-          </div>
-          <div class="disc-item">
-            <span class="disc-dot disc-i"></span>
-            <div>
-              <h4>Influence, 28%</h4>
-              <p>I build warm, professional relationships with clients quickly. I communicate with enthusiasm and clarity.</p>
-            </div>
-          </div>
-          <div class="disc-item">
-            <span class="disc-dot disc-s"></span>
-            <div>
-              <h4>Steadiness, 21%</h4>
-              <p>I am the kind of VA who builds routines and sticks to them. That predictability is what builds long-term trust.</p>
-            </div>
-          </div>
-          <div class="disc-item">
-            <span class="disc-dot disc-c"></span>
-            <div>
-              <h4>Compliance, 5%</h4>
-              <p>I am not a detail-oriented person by default, which is exactly why I build checklists and SOPs for every recurring task. I do not leave accuracy to chance. I create systems that catch errors before they reach the client.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- MY WORK -->
     <section class="panel" id="work" aria-label="My Work">
       <div class="sheet">
@@ -205,7 +165,7 @@
         <div class="work-grid">
 
           <article class="work-card">
-            <div class="work-media work-shot-home" role="img" aria-label="Phoenix Solutions and Services website homepage"></div>
+            <button type="button" class="work-media work-shot-home has-gallery" data-title="Phoenix Solutions and Services Website" data-gallery="website-1.jpg,website-2.jpg,website-3.jpg,website-4.jpg,website-5.jpg" aria-label="Open Phoenix Solutions and Services website screenshots"><span class="gallery-hint">View 5 screenshots</span></button>
             <div class="work-body">
               <h3>Phoenix Solutions and Services Website: Built From Scratch, Maintained Ongoing</h3>
               <p class="work-label">The Problem</p>
@@ -225,47 +185,47 @@
           </article>
 
           <article class="work-card">
-            <div class="work-media work-media-placeholder" aria-hidden="true"><span>Assessment Guide</span></div>
+            <button type="button" class="work-media work-shot-webinar has-gallery" data-title="Live Webinar Funnel" data-gallery="webinar-1.jpg,webinar-2.jpg,webinar-3.jpg,webinar-4.jpg,webinar-5.jpg" aria-label="Open Live Webinar Funnel screenshots"><span class="gallery-hint">View 5 screenshots</span></button>
             <div class="work-body">
-              <h3>Custom-Coded Assessment Guide (HTML/CSS, Published Inside GHL)</h3>
+              <h3>Live Webinar Funnel: From Facebook Ad to Booked Call</h3>
               <p class="work-label">The Problem</p>
-              <p>A growing team needed a post-screening assessment guide that looked professional and functioned well, not another plain checklist buried in a PDF.</p>
+              <p>A business owner needed a free webinar to fill with the right audience and turn attendees into discovery calls. There was no registration flow, no confirmation, and no tracking in place.</p>
               <p class="work-label">What I Built</p>
-              <p>I hand-coded the entire page in HTML and CSS: a responsive card-based layout, do's-and-don'ts callout boxes, and a built-in grading system. Then I imported and published it directly into GoHighLevel using a Custom Code element. No template, no drag-and-drop builder, built from scratch and deployed into a live CRM environment.</p>
-              <div class="work-more" id="more2">
+              <p>The full front end in GoHighLevel: a Facebook ad published through GHL Ad Manager, a landing page with a registration form, a thank-you page, and a confirmation email. A free business efficiency calculator is embedded as the bonus. I also built a campaign tracker and wrote an SOP for publishing the ad so the team can repeat it.</p>
+              <div class="work-more" id="more6">
               <div>
                 <p class="work-label">Why It Matters</p>
-              <p>Most people working inside GHL are limited to what the visual builder can do. I'm not. If a client needs something the template library doesn't support, I can build it and still get it live inside their existing system.</p>
+              <p>A webinar funnel has a lot of parts that all have to agree with each other. I checked every handoff, from ad to page to form to email, so the promise made in the ad is the one the confirmation email keeps.</p>
               <p class="work-label">Result</p>
-              <p>Live and in active daily use.</p>
+              <p>Built, tested end to end with test contacts, and live with paid traffic running.</p>
               </div>
             </div>
-            <button type="button" class="read-more" aria-expanded="false" aria-controls="more2">Read more</button>
+            <button type="button" class="read-more" aria-expanded="false" aria-controls="more6">Read more</button>
             </div>
           </article>
 
           <article class="work-card">
-            <div class="work-media work-media-placeholder" aria-hidden="true"><span>Blog Infrastructure</span></div>
+            <button type="button" class="work-media work-shot-workflows has-gallery" data-title="Webinar Automation" data-captions="Registration and reminders (part 1 of 2)|Registration and reminders (part 2 of 2)|Attended follow-up|No-show follow-up|Booked discovery call|Relative-time nurture (part 1 of 2)|Relative-time nurture (part 2 of 2)|SMS consent tag" data-gallery="workflow-1.jpg,workflow-2.jpg,workflow-3.jpg,workflow-4.jpg,workflow-5.jpg,workflow-6.jpg,workflow-7.jpg,workflow-8.jpg" aria-label="Open Webinar Automation workflow screenshots"><span class="gallery-hint">View 8 screenshots</span></button>
             <div class="work-body">
-              <h3>Blog Infrastructure, Built From Zero</h3>
+              <h3>Webinar Automation: Reminders, Nurture, and Follow-Up Workflows</h3>
               <p class="work-label">The Problem</p>
-              <p>A business unit had no content management system at all. No blog, no category structure, no author profiles, no process for publishing anything.</p>
+              <p>Registrants have to actually show up, and the people who attend and the people who don't need different follow-up. Nobody should be emailing them by hand.</p>
               <p class="work-label">What I Built</p>
-              <p>The entire blog infrastructure inside GoHighLevel: category and author setup, a compliance-gated publishing workflow, and a documented SOP so the rest of the team could use it without me.</p>
-              <div class="work-more" id="more3">
+              <p>A set of connected GoHighLevel workflows driven by tags and if/else logic: registration and reminders (24 hour, 30 minute, and 5 minute), SMS reminders added after A2P approval, a relative-time nurture sequence, separate attended and no-show follow-ups, and a booked-call workflow for anyone who schedules a discovery call.</p>
+              <div class="work-more" id="more7">
               <div>
                 <p class="work-label">Why It Matters</p>
-              <p>This wasn't a configuration task. It was standing up a working content system where nothing existed before, and making sure it would still run correctly after I handed it off.</p>
+              <p>Most of a webinar's value comes from what happens before and after the event. I also handled the A2P campaign registration and built the SMS step only after approval, which is easy to get wrong for US audiences.</p>
               <p class="work-label">Result</p>
-              <p>Live blog with published content and a repeatable process the team still uses.</p>
+              <p>Live in GoHighLevel and tested with test contacts. Documented in a blueprint and build plan so someone else can maintain it without me.</p>
               </div>
             </div>
-            <button type="button" class="read-more" aria-expanded="false" aria-controls="more3">Read more</button>
+            <button type="button" class="read-more" aria-expanded="false" aria-controls="more7">Read more</button>
             </div>
           </article>
 
           <article class="work-card">
-            <div class="work-media work-shot-funnel" role="img" aria-label="Retirement lead magnet funnel offer page"></div>
+            <button type="button" class="work-media work-shot-funnel has-gallery" data-title="Retirement Lead Magnet Funnel" data-gallery="funnel-1.jpg,funnel-2.jpg,funnel-3.jpg,funnel-4.jpg,funnel-5.jpg" aria-label="Open Retirement Lead Magnet Funnel screenshots"><span class="gallery-hint">View 5 screenshots</span></button>
             <div class="work-body">
               <h3>Retirement Lead Magnet Funnel</h3>
               <p class="work-label">The Problem</p>
@@ -285,22 +245,43 @@
           </article>
 
           <article class="work-card">
-            <div class="work-media work-media-placeholder" aria-hidden="true"><span>Page Builder</span></div>
+            <button type="button" class="work-media work-shot-guide has-gallery" data-title="Custom-Coded Assessment Guide" data-gallery="guide-1.jpg,guide-2.jpg,guide-3.jpg,guide-4.jpg,guide-5.jpg" aria-label="Open Assessment Guide screenshots"><span class="gallery-hint">View 5 screenshots</span></button>
             <div class="work-body">
-              <h3>Custom Code Inside a Platform's Own Page Builder</h3>
+              <h3>Custom-Coded Assessment Guide (HTML/CSS, Published Inside GHL)</h3>
               <p class="work-label">The Problem</p>
-              <p>A second assessment guide was needed, but this time it had to live inside GoHighLevel's own Website page builder as embedded code, not as a standalone page.</p>
+              <p>A growing team needed a post-screening assessment guide that looked professional and functioned well, not another plain checklist buried in a PDF.</p>
               <p class="work-label">What I Built</p>
-              <p>Adapted the same HTML/CSS system to run correctly as a Custom Code element inside a GHL Website page, matched it to the brand's exact color and typography system, and solved a platform-specific quirk that was breaking the layout.</p>
-              <div class="work-more" id="more5">
+              <p>I hand-coded the entire page in HTML and CSS: a responsive card-based layout, do's-and-don'ts callout boxes, and a built-in grading system. Then I imported and published it directly into GoHighLevel using a Custom Code element. No template, no drag-and-drop builder, built from scratch and deployed into a live CRM environment.</p>
+              <div class="work-more" id="more2">
               <div>
                 <p class="work-label">Why It Matters</p>
-              <p>Building a standalone page is one skill. Making custom code behave correctly inside someone else's platform constraints is a different, harder one. This project proves I can do both.</p>
+              <p>Most people working inside GHL are limited to what the visual builder can do. I'm not. If a client needs something the template library doesn't support, I can build it and still get it live inside their existing system.</p>
               <p class="work-label">Result</p>
-              <p>Live and matching brand standards exactly.</p>
+              <p>Live and in active daily use.</p>
               </div>
             </div>
-            <button type="button" class="read-more" aria-expanded="false" aria-controls="more5">Read more</button>
+            <button type="button" class="read-more" aria-expanded="false" aria-controls="more2">Read more</button>
+            </div>
+          </article>
+
+
+          <article class="work-card">
+            <button type="button" class="work-media work-shot-blog has-gallery" data-title="Blog Infrastructure" data-captions="Blog listing page|Post cover image and title|Post article body|Post tags and author box" data-gallery="blog-1.jpg,blog-2.jpg,blog-3.jpg,blog-4.jpg" aria-label="Open Blog Infrastructure screenshots"><span class="gallery-hint">View 4 screenshots</span></button>
+            <div class="work-body">
+              <h3>Blog Infrastructure, Built From Zero</h3>
+              <p class="work-label">The Problem</p>
+              <p>A business unit had no content management system at all. No blog, no category structure, no author profiles, no process for publishing anything.</p>
+              <p class="work-label">What I Built</p>
+              <p>The entire blog infrastructure inside GoHighLevel: category and author setup, a compliance-gated publishing workflow, and a documented SOP so the rest of the team could use it without me.</p>
+              <div class="work-more" id="more3">
+              <div>
+                <p class="work-label">Why It Matters</p>
+              <p>This wasn't a configuration task. It was standing up a working content system where nothing existed before, and making sure it would still run correctly after I handed it off.</p>
+              <p class="work-label">Result</p>
+              <p>Live blog with published content and a repeatable process the team still uses.</p>
+              </div>
+            </div>
+            <button type="button" class="read-more" aria-expanded="false" aria-controls="more3">Read more</button>
             </div>
           </article>
 
@@ -339,6 +320,16 @@
 
 <div class="progress" aria-hidden="true" id="progress"></div>
 
-<script src="script.js?v=2"></script>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Project screenshots">
+  <button type="button" class="lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="lb-arrow lb-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+  <figure class="lb-stage">
+    <img class="lb-img" alt="">
+    <figcaption><span class="lb-title"></span><span class="lb-count"></span></figcaption>
+  </figure>
+  <button type="button" class="lb-arrow lb-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+
+<script src="script.js?v=3"></script>
 </body>
 </html>
