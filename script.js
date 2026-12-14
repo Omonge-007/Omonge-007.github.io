@@ -123,7 +123,14 @@
     if (e.key === 'Escape') setMenu(false);
   });
 
-  window.addEventListener('resize', function () { show(current, false); });
+  // Phones fire resize whenever the address bar hides or shows during a scroll,
+  // so only realign on desktop or when the layout actually switches
+  var wasDesktop = isDesktop();
+  window.addEventListener('resize', function () {
+    var now = isDesktop();
+    if (now || wasDesktop) show(current, false);
+    wasDesktop = now;
+  });
 
   // Work cards: reveal the rest of the write-up
   Array.prototype.slice.call(document.querySelectorAll('.read-more')).forEach(function (btn) {
