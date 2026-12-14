@@ -527,6 +527,7 @@ a { color: var(--gold-soft); text-decoration: none; }
 .work-shot-blog { background-image: url('blog-thumb.jpg'); }
 .work-shot-workflows { background-image: url('workflow-thumb.jpg'); }
 .work-shot-webinar { background-image: url('webinar-1.jpg'); background-position: center; }
+.work-shot-copy { background-image: url('copy-4.jpg'); background-position: center; }
 
 .has-gallery { cursor: zoom-in; }
 .gallery-hint {
